@@ -1,6 +1,7 @@
 package lommie.onlycraftonce;
 
 // TODO figure out why crafting causes crash
+import lommie.onlycraftonce.platform.Services;
 import lommie.onlycraftonce.yacl.YACLScreen;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModLoadingContext;
@@ -17,9 +18,10 @@ public class OnlyCraftOnce {
             CommonClientClass.init();
         }
 
-        ModLoadingContext.get().registerExtensionPoint(
-                IConfigScreenFactory.class,
-                () -> (m,s) -> YACLScreen.generateScreen(s)
-        );
+        if (Services.PLATFORM.isModLoaded(Constants.YACL_MODID))
+            ModLoadingContext.get().registerExtensionPoint(
+                    IConfigScreenFactory.class,
+                    () -> (m,s) -> YACLScreen.generateScreen(s)
+            );
     }
 }
