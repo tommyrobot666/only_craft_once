@@ -48,9 +48,9 @@ loom {
             runDir('runs/server')
         }
     }
-    mods {
-        "${mod_id}" {
-            sourceSet sourceSets.main
-        }
-    }
+//    mods {
+//        "${mod_id}" {
+//            sourceSet sourceSets.main
+//        }
+//    }
 }
