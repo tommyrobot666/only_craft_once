@@ -54,3 +54,19 @@ loom {
 //        }
 //    }
 }
+
+remapJar {
+    // Set the input jar for the task, also valid for remapSourcesJar
+    inputFile = file("build/devlibs/${mod_id}-fabric-${minecraft_version}-${version}-dev.jar")
+    // Set the source namespace, also valid for remapSourcesJar
+    sourceNamespace = "named"
+    // Set the target namespace, also valid for remapSourcesJar
+    targetNamespace = "intermediary"
+    // Add additional jar files to the remap classpath, also valid for remapSourcesJar
+//    classpath.from file("classpath.jar")
+
+    // Add a nested mod jar to this task, the include configuration should be used for maven libraries and mods.
+//    nestedJars.from file("nested.jar")
+    // When enabled nested jars will be included with the output jar.
+//    addNestedDependencies = true
+}
