@@ -1,31 +1,41 @@
 {
-	"schemaVersion": 1,
-	"id": "only_craft_once",
-	"version": "${version}",
-	"name": "Only Craft Once",
-	"description": "This is an example description! Tell everyone what your mod is about!",
-	"authors": [
-		"Me!"
-	],
-	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
-	},
-	"license": "CC0-1.0",
-	"icon": "assets/only_craft_once/icon.png",
-	"environment": "*",
-	"entrypoints": {
-		"main": [
-			"lommie.only_craft_once.OnlyCraftOnce"
-		]
-	},
-	"mixins": [
-		"only_craft_once.mixins.json"
-	],
-	"depends": {
-		"fabricloader": ">=0.20.1",
-		"minecraft": "~1.21.1",
-		"java": ">=21",
-		"fabric-api": "*"
-	}
+    "schemaVersion": 1,
+    "id": "${mod_id}",
+    "version": "${version}",
+    "name": "${mod_name}",
+    "description": "${description}",
+    "authors": [
+        "${mod_author}"
+    ],
+    "contact": {
+        "homepage": "https://fabricmc.net/",
+        "sources": "https://github.com/FabricMC/fabric-example-mod"
+    },
+    "license": "${license}",
+    "icon": "i5square.png",
+    "environment": "*",
+    "entrypoints": {
+        "main": [
+            "lommie.onlycraftonce.OnlyCraftOnce"
+        ],
+        "client": [
+            "lommie.onlycraftonce.client.OnlyCraftOnceClient"
+        ],
+        "modmenu": [ "lommie.onlycraftonce.ModMenuApiImpl" ]
+    },
+    "mixins": [
+        "${mod_id}.mixins.json",
+        "${mod_id}.fabric.mixins.json"
+    ],
+    "depends": {
+        "fabricloader": ">=${fabric_loader_version_range}",
+        "fabric-api": "*",
+        "minecraft": "${fabric_minecraft_version_range}",
+        "java": ">=${java_version}"
+    },
+    "suggests": {
+        "yet_another_config_lib_v3": "*",
+        "modmenu": "*"
+    }
 }
+  
