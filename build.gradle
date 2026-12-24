@@ -3,6 +3,10 @@ plugins {
 	id 'maven-publish'
 }
 
+base {
+	archivesName = "${mod_id}-fabric-${minecraft_version}"
+}
+
 repositories {
 	maven {
 		name 'Xander Maven'
