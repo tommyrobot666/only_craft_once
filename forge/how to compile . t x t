@@ -1,2 +1,3 @@
+comment out other modules and ConfigScreenFactory's ExtensionPoint in OnlyCraftOnce.java
 Delete everything in commmon-yacl except for YaclState
 after build and test, undo delete with rollback
